@@ -316,7 +316,10 @@ func (w *pubMWriter) sendMsg(msg Msg) {
 	for i := range w.ws {
 		ww := w.ws[i]
 		if ww.subscribed(topic) {
-			_ = ww.SendMsg(msg)
+			err := ww.SendMsg(msg)
+			if err != nil {
+				fmt.Printf("zmq4: failed to send message: %v\n", err)
+			}
 		}
 	}
 }
